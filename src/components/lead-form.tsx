@@ -2,15 +2,28 @@
 
 import { ArrowRight, LoaderCircle } from "lucide-react";
 import Link from "next/link";
-import { useActionState, useEffect, useId } from "react";
+import { useActionState, useEffect, useId, type ChangeEvent } from "react";
 import { submitLead } from "@/features/leads/actions";
 import { CHALLENGES, CONSENT_TEXT, SEGMENTS } from "@/features/leads/options";
+import { caretAfterDigits, formatPhoneInput } from "@/features/leads/phone-format";
 import { UTM_FIELDS } from "@/features/leads/utm";
 import { trackEvent } from "@/lib/analytics";
 import type { LeadField, LeadFormState } from "@/features/leads/validation";
 import { cn } from "@/lib/utils";
 
 const initialState: LeadFormState = { status: "idle" };
+
+// Máscara enquanto digita, mantendo o cursor depois do mesmo dígito quando se edita no meio.
+function formatPhoneField(event: ChangeEvent<HTMLInputElement>) {
+  const input = event.currentTarget;
+  const formatted = formatPhoneInput(input.value);
+  if (formatted === input.value) return;
+  const caret = input.selectionStart ?? input.value.length;
+  const digitsBeforeCaret = input.value.slice(0, caret).replace(/\D/g, "").length;
+  input.value = formatted;
+  const position = caretAfterDigits(formatted, digitsBeforeCaret);
+  input.setSelectionRange(position, position);
+}
 
 const inputClass =
   "w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-base text-foreground placeholder:text-subtle transition-colors duration-300 hover:border-white/30 focus-visible:border-brand-cyan aria-invalid:border-red-400 [&>option]:bg-surface";
@@ -75,7 +88,7 @@ export function LeadForm() {
       </div>
       <div>
         <label htmlFor={`${id}-whatsapp`} className="mb-1.5 block text-sm font-semibold">WhatsApp com DDD</label>
-        <input {...field("whatsapp")} type="tel" inputMode="tel" autoComplete="tel-national" required placeholder="(45) 99999-9999" defaultValue={values.whatsapp} className={inputClass} />
+        <input {...field("whatsapp")} type="tel" inputMode="tel" autoComplete="tel-national" required placeholder="(45) 99999-9999" defaultValue={values.whatsapp} onChange={formatPhoneField} className={inputClass} />
         {error("whatsapp")}
       </div>
       <div>
