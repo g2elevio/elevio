@@ -59,7 +59,7 @@ pnpm check
 
 Roda lint, tipos, self-check das regras, testes e build. Nenhum desses passos conecta ao banco: os testes da Server Action usam o repositório mockado.
 
-Para conferir o fluxo completo com banco: `pnpm db:migrate`, `pnpm build && pnpm start`, envie o formulário em http://localhost:3000/#diagnostico e confira o registro em `leads`. O navegador deve abrir `wa.me/5545999968287` com nome e segmento na mensagem.
+Para conferir o fluxo completo com banco: `pnpm db:migrate`, `pnpm build && pnpm start`, envie o formulário em http://localhost:3000/#diagnostico e confira o registro em `leads`. O navegador deve abrir `wa.me/5545988220387` com nome e segmento na mensagem.
 
 ## Agentes
 

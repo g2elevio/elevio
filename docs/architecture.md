@@ -91,7 +91,7 @@ Captura de leads (implementada):
 1. A página é estática (Server Components: hero, seções de conteúdo, FAQ com `<details>`, rodapé, botão de WhatsApp e `/privacidade`). Os componentes de cliente são `LeadForm`, `Simulator` e `Analytics` (só renderizado com `GA_MEASUREMENT_ID`).
 2. `LeadForm` envia para `submitLead` via `useActionState`. A action descarta envios com o campo honeypot preenchido, valida com `leadSchema` e grava com `saveLead`, junto do texto de consentimento e do horário.
 3. Em erro de validação, devolve mensagens por campo e os valores digitados (o React reinicia o formulário após a action; os valores voltam por `defaultValue`). Em falha de banco, registra só o código do erro e pede nova tentativa.
-4. Em sucesso, o cliente navega para `wa.me/5545999968287` com nome e segmento na mensagem. Antes de navegar, dispara o evento `generate_lead` do GA4 (sem parâmetros pessoais, por beacon), se o visitante aceitou os cookies.
+4. Em sucesso, o cliente navega para `wa.me/5545988220387` com nome e segmento na mensagem. Antes de navegar, dispara o evento `generate_lead` do GA4 (sem parâmetros pessoais, por beacon), se o visitante aceitou os cookies.
 
 Analytics (GA4, implementado; ativo quando `GA_MEASUREMENT_ID` estiver definido):
 

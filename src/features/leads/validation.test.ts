@@ -3,20 +3,20 @@ import { leadSchema, normalizeBrazilianPhone } from "./validation";
 
 describe("normalizeBrazilianPhone", () => {
   it.each([
-    ["(45) 99996-8287", "5545999968287"],
-    ["45999968287", "5545999968287"],
-    ["+55 45 99996-8287", "5545999968287"],
+    ["(45) 91234-5678", "5545912345678"],
+    ["45912345678", "5545912345678"],
+    ["+55 45 91234-5678", "5545912345678"],
     ["(11) 3456-7890", "551134567890"],
   ])("accepts %s", (input, expected) => {
     expect(normalizeBrazilianPhone(input)).toBe(expected);
   });
 
   it.each([
-    ["99996-8287", "missing DDD"],
-    ["(20) 99996-8287", "unused DDD"],
-    ["(45) 89996-8287", "9-digit number not starting with 9"],
-    ["(45) 9996-828", "too short"],
-    ["(45) 6996-8287", "8-digit number that is not a landline"],
+    ["91234-5678", "missing DDD"],
+    ["(20) 91234-5678", "unused DDD"],
+    ["(45) 81234-5678", "9-digit number not starting with 9"],
+    ["(45) 9123-456", "too short"],
+    ["(45) 6234-5678", "8-digit number that is not a landline"],
     ["", "empty"],
   ])("rejects %s (%s)", (input) => {
     expect(normalizeBrazilianPhone(input)).toBeNull();
@@ -26,14 +26,14 @@ describe("normalizeBrazilianPhone", () => {
 describe("leadSchema", () => {
   const valid = {
     name: "  Maria Souza ",
-    whatsapp: "(45) 99996-8287",
+    whatsapp: "(45) 91234-5678",
     segment: "Odontologia",
     challenge: "Atendimento lento no WhatsApp",
     consent: "on",
   };
 
   it("trims the name and normalizes the WhatsApp", () => {
-    expect(leadSchema.parse(valid)).toMatchObject({ name: "Maria Souza", whatsapp: "5545999968287" });
+    expect(leadSchema.parse(valid)).toMatchObject({ name: "Maria Souza", whatsapp: "5545912345678" });
   });
 
   it("requires consent", () => {

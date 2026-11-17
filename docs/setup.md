@@ -72,7 +72,7 @@ Recursos temporários: o servidor de validação na porta 3457 foi encerrado. Ne
 | Item | Estado | Evidência |
 |---|---|---|
 | Migration `0000_create_leads.sql` | Validado em PostgreSQL 16 local | `pnpm db:migrate` aplicado; `\d leads` mostra as 8 colunas e "row security enabled" |
-| Fluxo do formulário | Validado em PostgreSQL 16 local | Playwright a 360 px: envio inválido mostra 4 erros por campo e mantém nome/telefone digitados; envio válido grava 1 linha com telefone `5545999968287`, consentimento e horário, e navega para `wa.me/5545999968287?text=Olá! Sou Maria Teste, do segmento Odontologia...` |
+| Fluxo do formulário | Validado em PostgreSQL 16 local | Playwright a 360 px: envio inválido mostra 4 erros por campo e mantém nome/telefone digitados; envio válido grava 1 linha com telefone `5545912345678` (número fictício de teste), consentimento e horário, e navega para `wa.me/5545988220387?text=Olá! Sou Maria Teste, do segmento Odontologia...` |
 | Supabase | Validado | Workflow "Migrar banco" concluído com sucesso em 16/10/2026 (GitHub Actions); conexão da aplicação em produção ainda pendente até a publicação |
 | Evento de conversão no analytics | Validado sem GA real (21/10/2026) | Ver seção do Google Analytics; Meta Pixel pendente |
 

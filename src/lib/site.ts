@@ -5,6 +5,6 @@ export const site = {
   state: "PR",
   founders: ["Gabriel Fávero Heller", "Gabriel Felipe Kuhn Schiestl"],
   // Pendentes (PRODUCT.md): CNPJ e e-mail. Entram aqui quando a Elevio fornecer.
-  whatsappNumber: "5545999968287",
-  whatsappDisplay: "(45) 99996-8287",
+  whatsappNumber: "5545988220387",
+  whatsappDisplay: "(45) 98822-0387",
 } as const;

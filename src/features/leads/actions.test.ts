@@ -16,7 +16,7 @@ function form(fields: Record<string, string>) {
 
 const valid = {
   name: "Maria Souza",
-  whatsapp: "(45) 99996-8287",
+  whatsapp: "(45) 91234-5678",
   segment: "Odontologia",
   challenge: "Atendimento lento no WhatsApp",
   consent: "on",
@@ -28,11 +28,11 @@ it("saves the lead with the consent record and returns the prefilled WhatsApp li
   const result = await submitLead(idle, form(valid));
 
   expect(saveLead).toHaveBeenCalledWith(
-    expect.objectContaining({ name: "Maria Souza", whatsapp: "5545999968287", consentedAt: expect.any(Date) }),
+    expect.objectContaining({ name: "Maria Souza", whatsapp: "5545912345678", consentedAt: expect.any(Date) }),
   );
   expect(result.status).toBe("success");
   const url = new URL(result.status === "success" ? result.whatsappUrl : "");
-  expect(url.origin + url.pathname).toBe("https://wa.me/5545999968287");
+  expect(url.origin + url.pathname).toBe("https://wa.me/5545988220387");
   expect(url.searchParams.get("text")).toContain("Maria Souza, do segmento Odontologia");
 });
 
@@ -69,5 +69,5 @@ it("logs database failures without personal data and asks the visitor to retry",
 
   expect(result.status).toBe("error");
   expect(logger.error).toHaveBeenCalledWith({ code: "ECONNREFUSED" }, "Failed to save lead");
-  expect(JSON.stringify(vi.mocked(logger.error).mock.calls)).not.toMatch(/Maria|99996/);
+  expect(JSON.stringify(vi.mocked(logger.error).mock.calls)).not.toMatch(/Maria|91234/);
 });
